@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Test Page</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --accent: #009639; /* Nginx Green */
+            --text-main: #2d3748;
+            --text-muted: #718096;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            max-width: 550px;
+            width: 100%;
+            border-top: 6px solid var(--accent);
+        }
+        .status-badge {
+            display: inline-block;
+            background-color: #e6f4ea;
+            color: var(--accent);
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.75rem;
+        }
+        p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .info-grid {
+            margin-top: 1.5rem;
+            border-top: 1px solid #edf2f7;
+            padding-top: 1.5rem;
+            display: grid;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .value {
+            font-family: monospace;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="status-badge">● 200 OK — Static Content Active</div>
+    <h1>Nginx Server is Running</h1>
+    <p>If you can see this styled page, your Nginx web server is properly serving static HTML, inline CSS, and JavaScript.</p>
+
+    <div class="info-grid">
+        <div class="info-row">
+            <span class="label">Requested Host:</span>
+            <span class="value" id="host">Loading...</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Request Path:</span>
+            <span class="value" id="path">Loading...</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Protocol:</span>
+            <span class="value" id="protocol">Loading...</span>
+        </div>
+        <div class="info-row">
+            <span class="label">Client Timestamp:</span>
+            <span class="value" id="timestamp">Loading...</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('host').textContent = window.location.host || 'localhost';
+    document.getElementById('path').textContent = window.location.pathname;
+    document.getElementById('protocol').textContent = window.location.protocol.replace(':', '').toUpperCase();
+    document.getElementById('timestamp').textContent = new Date().toLocaleTimeString();
+</script>
+
+</body>
+</html>
